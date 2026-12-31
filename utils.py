@@ -3,6 +3,26 @@ from nltk.stem.snowball import SnowballStemmer
 import numpy as np
 import sqlite3
 
+
+stemmer = SnowballStemmer("english")
+
+
+def tokenize(sentence):
+    return nltk.word_tokenize(sentence)
+
+def stem(word):
+    return stemmer.stem(word).lower()
+
+def bag_of_words(tokenized_sentence, words):
+    tokenized_sentence = set(map(stem,tokenized_sentence))
+    bag = np.zeros(len(words),dtype=np.float32)
+    for idx, w in enumerate(words):
+        if w in tokenized_sentence:
+            bag[idx] = 1
+    return bag
+
+'''-----------------------------------------------------------------------------------------------------------------------'''
+
 def init_db():
     # Connecting to sqlite
     # connection object
@@ -39,24 +59,10 @@ def viewdb():
     cur = conn.cursor()
     data = cur.execute('''SELECT * FROM INFO''')
     # print(data[0])
+    flag = False
     for row in data:
+        flag = True
         print(row)
+    if not flag:
+        print("Database is Empty")
     conn.close()
-
-stemmer = SnowballStemmer("english")
-
-
-def tokenize(sentence):
-    return nltk.word_tokenize(sentence)
-
-def stem(word):
-    return stemmer.stem(word).lower()
-
-def bag_of_words(tokenized_sentence, words):
-    tokenized_sentence = set(map(stem,tokenized_sentence))
-    bag = np.zeros(len(words),dtype=np.float32)
-    for idx, w in enumerate(words):
-        if w in tokenized_sentence:
-            bag[idx] = 1
-    return bag
-

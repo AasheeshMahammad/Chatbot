@@ -119,13 +119,13 @@ if __name__=="__main__":
         output = model(x)
         _, predicted = torch.max(output, dim=1)   
         tag = tags[predicted.item()]        #predicted tag
-        probs = torch.softmax(output, dim=1)
+        probs = torch.softmax(output, dim=1)          ###!
         prob = probs[0][predicted]
         fina_prob=prob.item()       #final probability of predicted tag
 
-        print(tag)
+        #print(tag)
 
-        if fina_prob > 0.44:
+        if fina_prob > 0.44: ###!
 
             if tag=="appointment":
                 print(f"{bot_name}: Looks like you need an appointment. Type yes to confirm, anything else to retry.")
@@ -206,7 +206,7 @@ if __name__=="__main__":
                                 #if all responses are exhausted then do this:
                             else :
                                 if(tag not in ["greeting","goodbye","funny","thanks","filler","agree","disagree","appointment","none"]):
-                                    while(len(d1[tag])<5 and picks in d1[tag]):
+                                    while(len(d1[tag])<5 and picks in d1[tag]):  ###!!!
                                         picks=random.choice(intent['responses'])
                                     d1[tag].append(picks)
                                     print(f"{bot_name}: {picks}")
